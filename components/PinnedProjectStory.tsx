@@ -2,6 +2,7 @@
 
 import type { ProjectStoryItem } from "@/lib/site-data";
 import Image from "next/image";
+import MobileGallery from "./MobileGallery";
 import {
   useEffect,
   useMemo,
@@ -97,6 +98,7 @@ export default function PinnedProjectStory({
     [project.story],
   );
   const liveLink = project.links[0];
+  const photos = project.story.filter((item) => item.type === "image");
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -244,7 +246,7 @@ export default function PinnedProjectStory({
                   <ul className="mt-2 space-y-2">
                     {project.features.slice(0, 5).map((feature) => (
                       <li key={feature} className="flex gap-2">
-                        <span className="text-accent" aria-hidden="true">/</span>
+                        <span className="mt-[9px] size-[5px] shrink-0 rounded-full bg-accent" aria-hidden="true" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -258,6 +260,14 @@ export default function PinnedProjectStory({
                   <p className="mt-2">{project.architecture}</p>
                 </div>
 
+                {photos.length > 0 && project.story.map((item) =>
+                  item.type === "narrative" && (
+                    <div key={item.title} className="md:hidden">
+                      <h4 className="font-semibold text-white">{item.title}</h4>
+                      <p className="mt-2">{item.body}</p>
+                    </div>
+                  ),
+                )}
                 {project.note && (
                   <div>
                     <h4 className="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-accent">
@@ -270,16 +280,26 @@ export default function PinnedProjectStory({
             </details>
           </div>
 
-          <p className="mt-8 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/55 xl:mt-auto">
+          <p className="mt-8 hidden font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/55 md:block xl:mt-auto">
             <span className="inline-flex items-center gap-2">
               Scroll to continue <FiArrowRight aria-hidden="true" />
             </span>
           </p>
         </aside>
 
+        {photos.length > 0 && (
+          <div className="bg-[#080808] pb-8 md:hidden md:has-[dialog[open]]:block">
+            <MobileGallery title={project.title} photos={photos} />
+            {orderedStory.map((item) => item.type === "video" && (
+              <div key={item.source} className="flex justify-center">
+                <PinnedVideo item={item} />
+              </div>
+            ))}
+          </div>
+        )}
         <div
           ref={viewportRef}
-          className="project-story-viewport story-scrollbar min-w-0 overflow-x-auto bg-[#111] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent xl:h-svh xl:overflow-hidden"
+          className={`project-story-viewport story-scrollbar min-w-0 overflow-x-auto bg-[#111] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent xl:h-svh xl:overflow-hidden ${photos.length ? "hidden md:block" : ""}`}
           role="region"
           aria-label={`${project.title} visual project tour`}
           tabIndex={0}

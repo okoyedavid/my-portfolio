@@ -84,9 +84,7 @@ export default function EngineeringMindset() {
                 key={capability}
                 className="flex gap-3 border-t border-white/10 py-3 text-sm leading-6 text-white/65"
               >
-                <span className="text-accent" aria-hidden="true">
-                  /
-                </span>
+                <span className="mt-[9px] size-[5px] shrink-0 rounded-full bg-accent" aria-hidden="true" />
                 <span>{capability}</span>
               </li>
             ))}

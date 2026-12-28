@@ -49,7 +49,7 @@ export default function SelectedWork() {
           href={lastProject ? `#project-${lastProject.num}` : "#contact"}
           className={
             tourVisible
-              ? "fixed bottom-5 right-5 z-40 inline-flex animate-in items-center gap-2 rounded-full border border-white/15 bg-primary/90 px-4 py-2.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-white/70 shadow-lg backdrop-blur-sm duration-300 fade-in slide-in-from-bottom-2 hover:border-accent hover:text-accent md:bottom-7 md:right-8"
+              ? "md:fixed bottom-5 right-5 z-40 inline-flex md:animate-in items-center gap-2 rounded-full border border-white/15 bg-primary/90 px-4 py-2.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-white/70 shadow-lg backdrop-blur-sm duration-300 fade-in slide-in-from-bottom-2 hover:border-accent hover:text-accent md:bottom-7 md:right-8"
               : "inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-4 py-2.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-white/70 hover:border-accent hover:text-accent"
           }
         >

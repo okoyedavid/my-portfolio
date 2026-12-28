@@ -65,6 +65,10 @@
   }
 }
 
+html:has(.project-viewer[open]) {
+  overflow: hidden;
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;

@@ -46,9 +46,7 @@ export default function HomeResume() {
                     <ul className="mt-5 grid max-w-[68ch] gap-2.5 text-sm leading-[1.65] text-white/65">
                       {item.responsibilities.map((responsibility) => (
                         <li key={responsibility} className="flex gap-3">
-                          <span className="font-mono text-accent" aria-hidden="true">
-                            /
-                          </span>
+                          <span className="mt-[9px] size-[5px] shrink-0 rounded-full bg-accent" aria-hidden="true" />
                           <span>{responsibility}</span>
                         </li>
                       ))}
