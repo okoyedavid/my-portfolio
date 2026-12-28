@@ -40,8 +40,8 @@ export const experienceItems = [
   },
   {
     company: "Raadaa Partners International",
-    position: "Frontend Developer, Industrial Training",
-    duration: "April 2024 to October 2024",
+    position: "Frontend Developer",
+    duration: "Industrial Training: April 2025 to October 2025 · Retained: October 2025 to June 2026",
     responsibilities: [
       "Developed and maintained Next.js and TypeScript interfaces.",
       "Integrated frontend applications with REST APIs.",
