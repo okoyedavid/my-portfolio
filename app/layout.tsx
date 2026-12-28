@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
-import PageTopSpacer from "@/components/PageTopSpacer";
 import StairTransition from "@/components/StairTransition";
 import { siteConfig } from "@/lib/site-data";
 import "./globals.css";
@@ -100,7 +99,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {/* <Header /> */}
-        <PageTopSpacer />
+        <div className="h-20 md:h-[6.25rem] xl:h-[7.25rem]" aria-hidden="true" />
         <StairTransition />
         {children}
       </body>
